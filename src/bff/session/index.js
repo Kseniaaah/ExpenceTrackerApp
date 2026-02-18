@@ -1,0 +1,2 @@
+export * from './remove.comment';
+

@@ -1,0 +1,11 @@
+export const ACTION_TYPE = {
+	auth: {
+		SET_USER: 'SET_USER',
+		LOGOUT: 'LOGOUT',
+	},
+	homeCards: {
+		REQUEST: 'HOME_CARDS_REQUEST',
+		SUCCESS: 'HOME_CARDS_SUCCESS',
+		FAILURE: 'HOME_CARDS_FAILURE',
+	},
+};
