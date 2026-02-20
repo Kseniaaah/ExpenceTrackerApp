@@ -1,6 +1,6 @@
 import { http } from './http';
 
-export const operationsApi = {
+export const transactionsApi = {
 	getByUser(userId) {
 		return http.get(`/operations?userId=${encodeURIComponent(userId)}`);
 	},

@@ -23,12 +23,12 @@ export const Button = styled(ButtonContainer)`
 	border: none;
 	border-radius: 10px;
 
-	&: hover {
+	&:hover {
 		background-color: #1d4ed8;
 		cursor: pointer;
 	}
 
-	&: disabled {
+	&:disabled {
 		color: #9ca3af;
 		background-color: #E5E7EB;
 	}

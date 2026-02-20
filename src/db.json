@@ -141,6 +141,126 @@
       "amount": 6000,
       "comment": "Лекарства от простуды + прием у врача",
       "date": "2026-01-12"
+    },
+	{
+      "id": 1,
+      "userId": 1,
+      "accountId": 1,
+      "categoryId": 1,
+      "type": "expense",
+      "amount": 12500,
+      "comment": "Магазин",
+      "date": "2026-01-01"
+    },
+	{
+      "id": 2,
+      "userId": 1,
+      "accountId": 1,
+      "categoryId": 2,
+      "type": "income",
+      "amount": 60000,
+      "comment": "Зп",
+      "date": "2026-01-05"
+    },
+	{
+      "id": 3,
+      "userId": 1,
+      "accountId": 1,
+      "categoryId": 3,
+      "type": "income",
+      "amount": 25000,
+      "comment": "Фриланс",
+      "date": "2026-01-09"
+    },
+	{
+      "id": 4,
+      "userId": 1,
+      "accountId": 1,
+      "categoryId": 4,
+      "type": "income",
+      "amount": 26000,
+      "comment": "Подарки на новый год",
+      "date": "2026-01-01"
+    },
+	{
+      "id": 5,
+      "userId": 1,
+      "accountId": 1,
+      "categoryId": 5,
+      "type": "expense",
+      "amount": 7200,
+      "comment": "Встреча в кафе с друзьями",
+      "date": "2026-01-10"
+    },
+	{
+      "id": 6,
+      "userId": 1,
+      "accountId": 1,
+      "categoryId": 6,
+      "type": "expense",
+      "amount": 6000,
+      "comment": "Лекарства от простуды + прием у врача",
+      "date": "2026-01-12"
+    },
+	{
+      "id": 1,
+      "userId": 1,
+      "accountId": 1,
+      "categoryId": 1,
+      "type": "expense",
+      "amount": 12500,
+      "comment": "Магазин",
+      "date": "2026-01-01"
+    },
+	{
+      "id": 2,
+      "userId": 1,
+      "accountId": 1,
+      "categoryId": 2,
+      "type": "income",
+      "amount": 60000,
+      "comment": "Зп",
+      "date": "2026-01-05"
+    },
+	{
+      "id": 3,
+      "userId": 1,
+      "accountId": 1,
+      "categoryId": 3,
+      "type": "income",
+      "amount": 25000,
+      "comment": "Фриланс",
+      "date": "2026-01-09"
+    },
+	{
+      "id": 4,
+      "userId": 1,
+      "accountId": 1,
+      "categoryId": 4,
+      "type": "income",
+      "amount": 26000,
+      "comment": "Подарки на новый год",
+      "date": "2026-01-01"
+    },
+	{
+      "id": 5,
+      "userId": 1,
+      "accountId": 1,
+      "categoryId": 5,
+      "type": "expense",
+      "amount": 7200,
+      "comment": "Встреча в кафе с друзьями",
+      "date": "2026-01-10"
+    },
+	{
+      "id": 6,
+      "userId": 1,
+      "accountId": 1,
+      "categoryId": 6,
+      "type": "expense",
+      "amount": 6000,
+      "comment": "Лекарства от простуды + прием у врача",
+      "date": "2026-01-12"
     }
   ]
 }

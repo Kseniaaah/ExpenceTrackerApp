@@ -9,3 +9,5 @@ export * from './headings/page-heading'
 export * from './form/form-error';
 export * from './description/description';
 export * from './form/form-label';
+export * from './item-editing-panel/item-editing-panel';
+export * from './page-header-add-button/page-header-add-button';

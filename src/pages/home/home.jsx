@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { SummaryCard, AnalyticsCard } from './components';
 import { fetchHomeCards } from '../../actions';
 import {
+	selectUserId,
 	selectIncomeCard,
 	selectAccountsCard,
 	selectExpenseCard,
@@ -14,7 +15,7 @@ import styled from 'styled-components';
 const HomeContainer = ({ className }) => {
 	const dispatch = useDispatch();
 
-	const userId = 1;
+	const userId = useSelector(selectUserId);
 
 	const income = useSelector(selectIncomeCard);
 	const accounts = useSelector(selectAccountsCard);

@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import { Header, Footer } from './components';
 import { ROLE } from './constants';
 import { selectUserRole } from './selectors';
-import { Authorization, Registration, Home } from './pages';
+import { Authorization, Registration, Home, Transactions } from './pages';
 import styled from 'styled-components';
 
 const AppColumn = styled.div`
@@ -17,6 +17,7 @@ const AppColumn = styled.div`
 `;
 
 const Content = styled.div`
+	width: 1200px;
 	margin-top: 64px;
 	padding-top: 48px;
 	flex-grow: 1;
@@ -50,7 +51,7 @@ export const App = () => {
 							</div>
 						}
 					/>
-					<Route path="/transactions" element={<div>история</div>} />
+					<Route path="/transactions" element={<Transactions />} />
 					<Route path="/transactions/new" element={<div>Новая операция</div>} />
 					<Route
 						path="/transactions/:id/edit"

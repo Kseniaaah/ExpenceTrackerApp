@@ -1,3 +1,4 @@
 export * from './user-reducer';
 export * from './app-reducer';
 export * from './home-cards-reducer';
+export * from './transactions-reducer';

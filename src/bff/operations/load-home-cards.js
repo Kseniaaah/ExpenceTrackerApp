@@ -1,4 +1,4 @@
-import { accountsApi, categoriesApi, operationsApi } from '../api';
+import { accountsApi, categoriesApi, transactionsApi } from '../api';
 import { formatMoney } from '../utils';
 import { accountsToCardItems, categoriesToCardItems } from '../transformers';
 
@@ -6,7 +6,7 @@ export const loadHomeCards = async (userId) => {
 	const [accounts, categories, operations] = await Promise.all([
 		accountsApi.getByUser(userId),
 		categoriesApi.getByUser(userId),
-		operationsApi.getByUser(userId),
+		transactionsApi.getByUser(userId),
 	]);
 
 	const incomeTotal = operations
