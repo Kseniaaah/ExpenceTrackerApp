@@ -1,9 +1,19 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+﻿import { Routes, Route, Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { Header, Footer } from './components';
 import { ROLE } from './constants';
 import { selectUserRole } from './selectors';
-import { Authorization, Registration, Home, Transactions } from './pages';
+import {
+	Authorization,
+	Registration,
+	Home,
+	Transactions,
+	TransactionCreate,
+	TransactionEdit,
+	Accounts,
+	AccountCreate,
+	AccountEdit,
+} from './pages';
 import styled from 'styled-components';
 
 const AppColumn = styled.div`
@@ -41,35 +51,17 @@ export const App = () => {
 				<Routes>
 					<Route path="/" element={<Authorization />} />
 					<Route path="/register" element={<Registration />} />
-					<Route
-						path="/home"
-						element={
-							<div>
-								<RequireAuth>
-									<Home />
-								</RequireAuth>
-							</div>
-						}
-					/>
-					<Route path="/transactions" element={<Transactions />} />
-					<Route path="/transactions/new" element={<div>Новая операция</div>} />
-					<Route
-						path="/transactions/:id/edit"
-						element={<div>Редактирование операции</div>}
-					/>
-					<Route path="/accounts" element={<div>счета</div>} />
-					<Route path="/accounts/new" element={<div>Новый счет</div>} />
-					<Route
-						path="/accounts/:id/edit"
-						element={<div>Редактирование счета</div>}
-					/>
-					<Route path="/categories" element={<div>Категории</div>} />
-					<Route path="/categories/new" element={<div>Новая категория</div>} />
-					<Route
-						path="/categories/:id/edit"
-						element={<div>Редактирование категории</div>}
-					/>
-					<Route path="/settings" element={<div>Настройки профиля</div>} />
+					<Route path="/home" element={<RequireAuth><Home /></RequireAuth>} />
+					<Route path="/transactions" element={<RequireAuth><Transactions /></RequireAuth>} />
+					<Route path="/transactions/new" element={<RequireAuth><TransactionCreate /></RequireAuth>} />
+					<Route path="/transactions/:id/edit" element={<RequireAuth><TransactionEdit /></RequireAuth>} />
+					<Route path="/accounts" element={<RequireAuth><Accounts /></RequireAuth>} />
+					<Route path="/accounts/new" element={<RequireAuth><AccountCreate /></RequireAuth>} />
+					<Route path="/accounts/:id/edit" element={<RequireAuth><AccountEdit /></RequireAuth>} />
+					<Route path="/categories" element={<RequireAuth><div>Категории</div></RequireAuth>} />
+					<Route path="/categories/new" element={<RequireAuth><div>Новая категория</div></RequireAuth>} />
+					<Route path="/categories/:id/edit" element={<RequireAuth><div>Редактирование категории</div></RequireAuth>} />
+					<Route path="/settings" element={<RequireAuth><div>Настройки профиля</div></RequireAuth>} />
 					<Route path="*" element={<div>Ошибка</div>} />
 				</Routes>
 			</Content>

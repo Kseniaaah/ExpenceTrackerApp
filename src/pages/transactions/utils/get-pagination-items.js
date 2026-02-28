@@ -1,8 +1,7 @@
 export const getPaginationItems = (page, lastPage) => {
-	const safeLastPage = Math.max(1, Number(lastPage) || 1);
-	const safePage = Math.min(Math.max(1, Number(page) || 1), safeLastPage);
-	const pages = [...new Set([1, safePage - 1, safePage, safePage + 1, safeLastPage])]
-		.filter((value) => value >= 1 && value <= safeLastPage);
+	const pages = [...new Set([1, page - 1, page, page + 1, lastPage])].filter(
+		(value) => value >= 1 && value <= lastPage,
+	);
 
 	return pages.reduce((items, value, index) => {
 		items.push({ type: 'page', value, key: `page-${value}` });

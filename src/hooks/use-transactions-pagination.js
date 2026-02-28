@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { getPaginationItems } from '../pages/transactions/utils';
 
 const clampPage = (value, lastPage) => {
@@ -22,9 +22,12 @@ export const useTransactionsPagination = (transactions, limit) => {
 		[currentPage, lastPage],
 	);
 
-	const setSafePage = (nextPage) => {
-		setPage(clampPage(nextPage, lastPage));
-	};
+	const setSafePage = useCallback(
+		(nextPage) => {
+			setPage(clampPage(nextPage, lastPage));
+		},
+		[lastPage],
+	);
 
 	return {
 		page: currentPage,

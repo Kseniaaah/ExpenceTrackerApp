@@ -6,6 +6,7 @@ import {
 	userReducer,
 	homeCardsReducer,
 	transactionsReducer,
+	accountsReducer,
 } from './reducers';
 
 const USER_STORAGE_KEY = 'expense_tracker_user';
@@ -15,6 +16,7 @@ const reducer = combineReducers({
 	user: userReducer,
 	homeCards: homeCardsReducer,
 	transactions: transactionsReducer,
+	accounts: accountsReducer,
 });
 
 const loadPersistedUser = () => {
@@ -32,7 +34,7 @@ const loadPersistedUser = () => {
 			roleId: parsedUser.roleId,
 			session: parsedUser.session ?? null,
 		};
-	} catch (error) {
+	} catch {
 		return null;
 	}
 };
@@ -66,7 +68,7 @@ store.subscribe(() => {
 				session: user.session,
 			}),
 		);
-	} catch (error) {
+	} catch {
 		// Ignore localStorage errors (private mode, quota, etc.)
 	}
 });

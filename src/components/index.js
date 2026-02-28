@@ -2,10 +2,9 @@ export * from './header/header';
 export * from './icon/icon';
 export * from './footer/footer';
 export * from './input/input';
-export * from './button/button';
-export * from './button/filterButton'
+export * from './button';
 export * from './headings/auth-heading';
-export * from './headings/page-heading'
+export * from './headings/page-heading';
 export * from './form/form-error';
 export * from './description/description';
 export * from './form/form-label';

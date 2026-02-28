@@ -1,47 +1,63 @@
-import { ItemEditingPanel } from '../../../../components';
+﻿import { ItemEditingPanel } from '../../../../components';
+import { getVariantColor } from '../../../../utils';
 import styled from 'styled-components';
 
 const TransactionContainer = ({
 	className,
 	type = 'income',
-	category = 'Категория',
-	date = 'Дата',
-	account = 'Счет',
-	amount = 15000,
-	comment = 'Комментария нет',
+	category,
+	date,
+	account,
+	amount,
+	comment,
+	onEdit = () => {},
+	onDelete = () => {},
 }) => {
 	const isExpense = type === 'expense';
+	const variant = isExpense ? 'expense' : 'income';
 	const prefix = isExpense ? '-' : '+';
-	const formattedAmount =
-		typeof amount === 'number' ? `${prefix} ${amount.toLocaleString('ru-RU')}` : amount;
+	const textColor = getVariantColor(variant);
+	const categoryBgColor = variant === 'income' ? '#ecfdf3' : '#fef2f2';
+	const numericAmount = typeof amount === 'number' ? amount : Number(amount);
+	const formattedAmount = Number.isFinite(numericAmount)
+		? `${prefix} ${numericAmount.toLocaleString('ru-RU')}`
+		: `${prefix} 0`;
+	const categoryText = category || 'Категория';
+	const dateText = date || 'Дата';
+	const accountText = account || 'Счет';
+	const commentText = comment || 'Комментария нет';
 
 	return (
 		<div className={className}>
 			<div className="transaction-info">
-				<span className={`category ${isExpense ? 'expense' : 'income'}`}>
-					{category}
+				<span
+					className="category"
+					style={{ color: textColor, backgroundColor: categoryBgColor }}
+				>
+					{categoryText}
 				</span>
 
 				<div className="details">
-					<span className="chip">{date}</span>
-					<span className="chip">{account}</span>
+					<span className="chip date-chip">{dateText}</span>
+					<span className="chip account-chip">{accountText}</span>
 				</div>
 			</div>
 
-			<div className={`amount ${isExpense ? 'expense' : 'income'}`}>
+			<div className="amount" style={{ color: textColor }}>
 				{formattedAmount}
 			</div>
 
-			<div className="comment">{comment || 'Комментария нет'}</div>
+			<div className="comment">{commentText}</div>
 
-			<ItemEditingPanel />
+			<ItemEditingPanel onEdit={onEdit} onDelete={onDelete} />
 		</div>
 	);
 };
 
 export const Transaction = styled(TransactionContainer)`
 	display: flex;
-	align-items: flex-start;
+	align-items: center;
+	gap: 24px;
 	width: 100%;
 	margin-top: 32px;
 	padding: 24px 32px;
@@ -52,38 +68,35 @@ export const Transaction = styled(TransactionContainer)`
 	& .transaction-info {
 		display: flex;
 		flex-direction: column;
-		flex: 0 0 auto;
+		flex: 0 0 320px;
 		gap: 14px;
 	}
 
 	& .category {
 		width: fit-content;
+		max-width: 100%;
 		padding: 6px 12px;
-		border-radius: 6px;
 		font-size: 14px;
 		font-weight: 500;
 		line-height: 1;
 	}
 
-	& .category.income {
-		color: #16a34a;
-		background-color: #ecfdf3;
-	}
-
-	& .category.expense {
-		color: #ef4444;
-		background-color: #fef2f2;
-	}
-
 	& .details {
 		display: flex;
-		gap: 24px;
+		gap: 12px;
+	}
+
+	& .date-chip {
+		flex: 0 0 96px;
+	}
+
+	& .account-chip {
+		flex: 0 0 160px;
 	}
 
 	& .chip {
-		min-width: 62px;
+		min-width: 0;
 		padding: 6px 12px;
-		border-radius: 6px;
 		font-size: 10px;
 		text-align: center;
 		color: #9ca3af;
@@ -92,28 +105,19 @@ export const Transaction = styled(TransactionContainer)`
 
 	& .amount {
 		flex: 0 0 auto;
-		align-self: flex-start;
-		margin-left: 70px;
+		margin: 0;
 		font-size: 16px;
 		font-weight: 600;
-	}
-
-	& .amount.income {
-		color: #16a34a;
-	}
-
-	& .amount.expense {
-		color: #ef4444;
+		white-space: nowrap;
 	}
 
 	& .comment {
 		display: flex;
 		align-items: center;
 		flex: 1 1 auto;
-		margin-left: 66px;
+		margin: 0 8px;
 		min-height: 34px;
 		padding: 0 12px;
-		border-radius: 6px;
 		color: #9ca3af;
 		font-size: 12px;
 		background-color: #f9fafb;
@@ -121,17 +125,34 @@ export const Transaction = styled(TransactionContainer)`
 
 	& > ${ItemEditingPanel} {
 		flex: 0 0 auto;
-		align-self: center;
-		margin-left: 82px;
+		margin-left: 0;
+	}
+
+	& .category,
+	& .chip {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	& .category,
+	& .chip,
+	& .comment {
+		border-radius: 6px;
+	}
+
+	& .amount,
+	& .comment,
+	& > ${ItemEditingPanel} {
+		align-self: flex-start;
 	}
 
 	@media (max-width: 960px) {
 		flex-wrap: wrap;
 		gap: 12px;
 
-		& .amount,
-		& .comment {
-			margin-left: 0;
+		& .transaction-info {
+			flex: 1 0 100%;
 		}
 
 		& .comment {

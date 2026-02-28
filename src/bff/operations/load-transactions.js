@@ -1,26 +1,27 @@
+﻿import { ACCOUNT_TYPE_LABELS } from '../../constants';
 import { accountsApi, categoriesApi, transactionsApi } from '../api';
 
 export const loadTransactions = async (userId) => {
-	const [accounts, categories, operations] = await Promise.all([
+	const [accounts, categories, transactions] = await Promise.all([
 		accountsApi.getByUser(userId),
 		categoriesApi.getByUser(userId),
 		transactionsApi.getByUser(userId),
 	]);
 
 	const accountsById = Object.fromEntries(
-		accounts.map((account) => [account.id, account.name]),
+		accounts.map((account) => [account.id, ACCOUNT_TYPE_LABELS[account.type] ?? 'Счет']),
 	);
 	const categoriesById = Object.fromEntries(
 		categories.map((category) => [category.id, category.name]),
 	);
 
-	return operations.map((operation) => ({
-		id: operation.id,
-		type: operation.type,
-		amount: Number(operation.amount || 0),
-		date: operation.date,
-		comment: operation.comment || 'Комментария нет',
-		account: accountsById[operation.accountId] || 'Счет',
-		category: categoriesById[operation.categoryId] || 'Категория',
+	return transactions.map((transaction) => ({
+		id: transaction.id,
+		type: transaction.type,
+		amount: Number(transaction.amount ?? 0),
+		date: transaction.date,
+		comment: transaction.comment,
+		account: accountsById[transaction.accountId],
+		category: categoriesById[transaction.categoryId],
 	}));
 };

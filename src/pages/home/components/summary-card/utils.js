@@ -1,5 +1,4 @@
-export const getVariantColor = (variant) =>
-	variant === 'income' ? '#16A34A' : variant === 'expense' ? '#DC2626' : '#111827';
+export { getVariantColor } from '../../../../utils';
 
 export const getListRoute = (variant) =>
 	variant === 'accounts' ? '/accounts' : `/transactions?type=${variant}`;
