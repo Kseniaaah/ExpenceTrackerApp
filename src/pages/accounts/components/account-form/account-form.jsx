@@ -1,4 +1,10 @@
-﻿import { FormError, Input, Label } from '../../../../components';
+import {
+	FormActions,
+	FormError,
+	getBaseFormStyles,
+	Input,
+	Label,
+} from '../../../../components';
 import {
 	ACCOUNT_TYPE_OPTIONS,
 	DEFAULT_ACCOUNT_FORM_TEXTS,
@@ -6,7 +12,6 @@ import {
 	FORM_MODE,
 } from '../../../../constants';
 import styled from 'styled-components';
-import { AccountFormActions } from './account-form-actions';
 
 const AccountFormContainer = ({
 	className,
@@ -100,11 +105,14 @@ const AccountFormContainer = ({
 					</>
 				)}
 
-				<AccountFormActions
+				<FormActions
 					showDelete={showDelete}
 					isSubmitting={isSubmitting}
 					isValid={isValid}
 					onDelete={onDelete}
+					submitLabel={DEFAULT_ACCOUNT_FORM_TEXTS.submitLabel}
+					savingLabel={DEFAULT_ACCOUNT_FORM_TEXTS.savingLabel}
+					deleteLabel={DEFAULT_ACCOUNT_FORM_TEXTS.deleteLabel}
 				/>
 			</form>
 		</div>
@@ -112,41 +120,5 @@ const AccountFormContainer = ({
 };
 
 export const AccountForm = styled(AccountFormContainer)`
-	display: flex;
-	justify-content: center;
-	width: 100%;
-
-	& > form {
-		width: 560px;
-		padding: 24px;
-		background-color: #fff;
-		border-radius: 12px;
-		box-shadow: 0 6px 18px rgba(17, 24, 39, 0.08);
-	}
-
-	& h2 {
-		margin: 0;
-		text-align: center;
-		color: #111827;
-		font-size: 20px;
-		font-weight: 600;
-	}
-
-	& .subtitle {
-		margin-top: 12px;
-		text-align: center;
-		color: #6b7280;
-		font-size: 12px;
-	}
-
-	& ${Label} {
-		margin-top: 16px;
-		margin-bottom: 6px;
-	}
-
-	& .field-select {
-		padding: 0 12px;
-		font-size: 16px;
-		color: #111827;
-	}
+	${getBaseFormStyles(Label)}
 `;

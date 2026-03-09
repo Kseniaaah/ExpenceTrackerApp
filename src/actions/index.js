@@ -6,3 +6,5 @@ export * from './get-transactions-async';
 export * from './remove-transaction-async';
 export * from './get-accounts-async';
 export * from './remove-account-async';
+export * from './get-categories-async';
+export * from './remove-category-async';

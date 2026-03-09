@@ -1,7 +1,8 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
+import { formPageStyles } from '../../components';
 import {
 	deleteAccount,
 	loadAccountEditCreateData,
@@ -9,11 +10,11 @@ import {
 } from '../../bff/operations';
 import { FORM_MODE } from '../../constants';
 import { selectUserId } from '../../selectors';
-import { AccountForm, accountFormPageStyles } from '../accounts/components';
+import { AccountForm } from '../accounts/components';
 import {
 	buildEditAccountPayload,
-	mapAccountToValues,
 	getInitialAccountFormState,
+	mapAccountToValues,
 	validateAccountValues,
 } from '../accounts/helpers';
 
@@ -198,5 +199,5 @@ const AccountEditContainer = ({ className }) => {
 };
 
 export const AccountEdit = styled(AccountEditContainer)`
-	${accountFormPageStyles}
+	${formPageStyles}
 `;

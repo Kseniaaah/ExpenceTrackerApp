@@ -20,135 +20,111 @@
   ],
   "accounts": [
     {
-      "id": 2,
       "userId": 1,
-      "name": "Наличные",
+      "name": "Рабочая карта",
+      "type": "debit",
+      "balance": 125000,
+      "id": 1
+    },
+    {
+      "userId": 1,
+      "name": "Кредитка",
+      "type": "credit",
+      "balance": 2000,
+      "id": 2
+    },
+    {
+      "userId": 1,
+      "name": "Копилка",
       "type": "cash",
-      "balance": 12000,
-      "icon": "cash"
-    },
-    {
-      "id": 3,
-      "userId": 1,
-      "name": "Кредитка",
-      "type": "credit",
-      "balance": 190000,
-      "icon": "money-pig"
+      "balance": 200,
+      "id": 3
     },
     {
       "userId": 1,
-      "name": "Кредитка",
-      "type": "credit",
-      "balance": 12000,
+      "name": "Вложения",
+      "type": "deposit",
+      "balance": 80000,
       "id": 4
     },
     {
       "userId": 1,
-      "name": "Рабочая карта",
-      "type": "debit",
-      "balance": 1000,
-      "id": 5
-    },
-    {
-      "userId": 1,
-      "name": "алалалалалплпл лплплаьа вдвдвввввввв еддддпдпваджплбваджрлж лррокржшд",
-      "type": "debit",
-      "balance": 120,
-      "id": 6
-    },
-    {
-      "userId": 1,
-      "name": "12345",
-      "type": "deposit",
-      "balance": 12,
-      "id": 7
-    },
-    {
-      "userId": 1,
-      "name": "124578",
+      "name": "Муж дал",
       "type": "other",
-      "balance": 13245,
-      "id": 8
+      "balance": 8,
+      "id": 5
     }
   ],
   "categories": [
     {
-      "id": 1,
       "userId": 1,
       "name": "Продукты",
-      "type": "expense"
+      "type": "expense",
+      "id": 1
     },
     {
-      "id": 2,
-      "userId": 1,
-      "name": "Зарплата",
-      "type": "income"
-    },
-    {
-      "id": 3,
       "userId": 1,
       "name": "Фриланс",
-      "type": "income"
+      "type": "income",
+      "id": 2
     },
     {
-      "id": 4,
       "userId": 1,
-      "name": "Переводы",
-      "type": "income"
+      "name": "Подработка",
+      "type": "income",
+      "id": 3
     },
     {
-      "id": 5,
       "userId": 1,
-      "name": "Рестораны",
-      "type": "expense"
+      "name": "Аптека",
+      "type": "expense",
+      "id": 4
     },
     {
-      "id": 6,
       "userId": 1,
-      "name": "Аптеки",
-      "type": "expense"
+      "name": "Врачи",
+      "type": "expense",
+      "id": 5
+    },
+    {
+      "userId": 1,
+      "name": "Работа",
+      "type": "income",
+      "id": 6
+    },
+    {
+      "userId": 1,
+      "name": "Вклад",
+      "type": "income",
+      "id": 7
+    },
+    {
+      "userId": 1,
+      "name": "Коммуналка",
+      "type": "expense",
+      "id": 8
     }
   ],
   "operations": [
     {
       "userId": 1,
-      "accountId": 2,
+      "accountId": 1,
+      "categoryId": 1,
+      "amount": 1500,
+      "comment": "Купил покушоть",
+      "type": "expense",
+      "date": "2026-03-02",
+      "id": "6958d6d8-a494-4f7d-8e6d-7451988fcccb"
+    },
+    {
+      "userId": 1,
+      "accountId": 1,
       "categoryId": 2,
-      "amount": 9600,
+      "amount": 14500,
       "comment": "",
       "type": "income",
-      "date": "2026-02-27",
-      "id": "047b759f-11ad-4ca6-b5a1-4ebcf71cffb0"
-    },
-    {
-      "userId": 1,
-      "accountId": 3,
-      "categoryId": 3,
-      "amount": 5000,
-      "comment": "",
-      "type": "income",
-      "date": "2026-02-27",
-      "id": "34b16b9f-7afd-45b1-9df1-b916361a4250"
-    },
-    {
-      "userId": 1,
-      "accountId": 2,
-      "categoryId": 5,
-      "amount": 12457,
-      "comment": "Вкусно покушал",
-      "type": "expense",
-      "date": "2026-02-28",
-      "id": "944dd011-bffa-4417-9a8e-4c5b9302d1ab"
-    },
-    {
-      "userId": 1,
-      "accountId": 3,
-      "categoryId": 6,
-      "amount": 96,
-      "comment": "",
-      "type": "expense",
-      "date": "2026-02-28",
-      "id": "7c42d225-5814-4648-861a-87b15c256776"
+      "date": "2026-03-09",
+      "id": "5ef78cc4-7c22-486c-b86b-a9de1c9f9a85"
     }
   ]
 }

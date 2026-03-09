@@ -7,6 +7,7 @@ import {
 	homeCardsReducer,
 	transactionsReducer,
 	accountsReducer,
+	categoriesReducer,
 } from './reducers';
 
 const USER_STORAGE_KEY = 'expense_tracker_user';
@@ -17,6 +18,7 @@ const reducer = combineReducers({
 	homeCards: homeCardsReducer,
 	transactions: transactionsReducer,
 	accounts: accountsReducer,
+	categories: categoriesReducer,
 });
 
 const loadPersistedUser = () => {

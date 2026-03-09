@@ -5,26 +5,32 @@ const ItemEditingPanelContainer = ({
 	className,
 	onEdit = () => {},
 	onDelete = () => {},
+	showEdit = true,
+	showDelete = true,
 }) => {
 	return (
 		<div className={className}>
-			<button
-				type="button"
-				className="action-btn"
-				onClick={onEdit}
-				aria-label="Редактировать операцию"
-			>
-				<Icon id="fa-pencil-square-o" size="24px" margin="0" />
-			</button>
+			{showEdit && (
+				<button
+					type="button"
+					className="action-btn"
+					onClick={onEdit}
+					aria-label="Редактировать"
+				>
+					<Icon id="fa-pencil-square-o" size="24px" margin="0" />
+				</button>
+			)}
 
-			<button
-				type="button"
-				className="action-btn"
-				onClick={onDelete}
-				aria-label="Удалить операцию"
-			>
-				<Icon id="fa-trash-o" size="24px" margin="0 0 3px 0" />
-			</button>
+			{showDelete && (
+				<button
+					type="button"
+					className="action-btn"
+					onClick={onDelete}
+					aria-label="Удалить"
+				>
+					<Icon id="fa-trash-o" size="24px" margin="0 0 3px 0" />
+				</button>
+			)}
 		</div>
 	);
 };

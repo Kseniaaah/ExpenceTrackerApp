@@ -13,6 +13,9 @@ import {
 	Accounts,
 	AccountCreate,
 	AccountEdit,
+	Categories,
+	CategoryCreate,
+	CategoryEdit,
 } from './pages';
 import styled from 'styled-components';
 
@@ -58,9 +61,9 @@ export const App = () => {
 					<Route path="/accounts" element={<RequireAuth><Accounts /></RequireAuth>} />
 					<Route path="/accounts/new" element={<RequireAuth><AccountCreate /></RequireAuth>} />
 					<Route path="/accounts/:id/edit" element={<RequireAuth><AccountEdit /></RequireAuth>} />
-					<Route path="/categories" element={<RequireAuth><div>Категории</div></RequireAuth>} />
-					<Route path="/categories/new" element={<RequireAuth><div>Новая категория</div></RequireAuth>} />
-					<Route path="/categories/:id/edit" element={<RequireAuth><div>Редактирование категории</div></RequireAuth>} />
+					<Route path="/categories" element={<RequireAuth><Categories /></RequireAuth>} />
+					<Route path="/categories/new" element={<RequireAuth><CategoryCreate /></RequireAuth>} />
+					<Route path="/categories/:id/edit" element={<RequireAuth><CategoryEdit /></RequireAuth>} />
 					<Route path="/settings" element={<RequireAuth><div>Настройки профиля</div></RequireAuth>} />
 					<Route path="*" element={<div>Ошибка</div>} />
 				</Routes>

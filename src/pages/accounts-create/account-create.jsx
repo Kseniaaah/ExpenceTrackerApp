@@ -1,11 +1,12 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Navigate, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
+import { formPageStyles } from '../../components';
 import { saveAccount } from '../../bff/operations';
 import { normalizeAmountInput } from '../../bff/transformers';
 import { selectUserId } from '../../selectors';
-import { AccountForm, accountFormPageStyles } from '../accounts/components';
+import { AccountForm } from '../accounts/components';
 import {
 	buildCreateAccountPayload,
 	getInitialAccountFormState,
@@ -98,5 +99,5 @@ const AccountCreateContainer = ({ className }) => {
 };
 
 export const AccountCreate = styled(AccountCreateContainer)`
-	${accountFormPageStyles}
+	${formPageStyles}
 `;

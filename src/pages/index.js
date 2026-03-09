@@ -7,3 +7,6 @@ export * from './transactions-edit/transaction-edit';
 export * from './accounts/accounts';
 export * from './accounts-create/account-create';
 export * from './accounts-edit/account-edit';
+export * from './categories/categories';
+export * from './categories-create/category-create';
+export * from './categories-edit/category-edit';

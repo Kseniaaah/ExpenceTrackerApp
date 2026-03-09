@@ -1,20 +1,20 @@
-﻿import { Button, DeleteButton } from '../../../../components';
-import { DEFAULT_ACCOUNT_FORM_TEXTS } from '../../../../constants';
 import styled from 'styled-components';
+import { Button, DeleteButton } from '../button';
 
-const AccountFormActionsContainer = ({
+const FormActionsContainer = ({
 	className,
 	showDelete = false,
 	isSubmitting = false,
 	isValid = true,
 	onDelete,
+	submitLabel = 'Сохранить',
+	savingLabel = 'Сохранение...',
+	deleteLabel = 'Удалить',
 }) => {
 	return (
 		<div className={className}>
 			<Button type="submit" disabled={isSubmitting || !isValid}>
-				{isSubmitting
-					? DEFAULT_ACCOUNT_FORM_TEXTS.savingLabel
-					: DEFAULT_ACCOUNT_FORM_TEXTS.submitLabel}
+				{isSubmitting ? savingLabel : submitLabel}
 			</Button>
 
 			{showDelete && (
@@ -23,14 +23,14 @@ const AccountFormActionsContainer = ({
 					disabled={isSubmitting}
 					onClick={onDelete}
 				>
-					{DEFAULT_ACCOUNT_FORM_TEXTS.deleteLabel}
+					{deleteLabel}
 				</DeleteButton>
 			)}
 		</div>
 	);
 };
 
-export const AccountFormActions = styled(AccountFormActionsContainer)`
+export const FormActions = styled(FormActionsContainer)`
 	display: flex;
 	align-items: center;
 	justify-content: center;

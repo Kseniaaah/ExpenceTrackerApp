@@ -1,16 +1,17 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import styled from 'styled-components';
+import { formPageStyles } from '../../components';
 import { loadTransactionEditCreateData, saveTransaction } from '../../bff/operations';
 import { normalizeAmountInput } from '../../bff/transformers';
 import { selectUserId } from '../../selectors';
-import { TransactionForm, transactionFormPageStyles } from '../transactions/components';
+import { TransactionForm } from '../transactions/components';
 import {
 	getInitialTransactionFormState,
 	validateTransactionValues,
 } from '../transactions/helpers';
 import { buildCreateTransactionPayload } from './helpers/transaction-create.helpers';
-import styled from 'styled-components';
 
 const TransactionCreateContainer = ({ className }) => {
 	const location = useLocation();
@@ -164,5 +165,5 @@ const TransactionCreateContainer = ({ className }) => {
 };
 
 export const TransactionCreate = styled(TransactionCreateContainer)`
-	${transactionFormPageStyles}
+	${formPageStyles}
 `;

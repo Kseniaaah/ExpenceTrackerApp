@@ -1,6 +1,8 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
+import styled from 'styled-components';
+import { formPageStyles } from '../../components';
 import {
 	deleteTransactionAndLoad,
 	loadTransactionEditCreateData,
@@ -9,7 +11,7 @@ import {
 import { normalizeAmountInput } from '../../bff/transformers';
 import { FORM_MODE } from '../../constants';
 import { selectUserId } from '../../selectors';
-import { TransactionForm, transactionFormPageStyles } from '../transactions/components';
+import { TransactionForm } from '../transactions/components';
 import {
 	getInitialTransactionFormState,
 	validateTransactionValues,
@@ -18,7 +20,6 @@ import {
 	buildEditTransactionPayload,
 	mapTransactionToValues,
 } from './helpers/transaction-edit.helpers';
-import styled from 'styled-components';
 
 const TransactionEditContainer = ({ className }) => {
 	const { id } = useParams();
@@ -220,5 +221,5 @@ const TransactionEditContainer = ({ className }) => {
 };
 
 export const TransactionEdit = styled(TransactionEditContainer)`
-	${transactionFormPageStyles}
+	${formPageStyles}
 `;

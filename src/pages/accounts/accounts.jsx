@@ -1,13 +1,18 @@
-﻿import { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { PageHeading, PageHeaderAddButton, Icon } from '../../components';
+import {
+	EmptyState,
+	Icon,
+	PageHeading,
+	PageHeaderAddButton,
+} from '../../components';
 import { fetchAccounts, removeAccountAsync } from '../../actions';
 import {
-	selectUserId,
 	selectAccounts,
-	selectAccountsLoading,
 	selectAccountsError,
+	selectAccountsLoading,
+	selectUserId,
 } from '../../selectors';
 import { Account } from './components';
 import styled from 'styled-components';
@@ -57,12 +62,10 @@ const AccountsContainer = ({ className }) => {
 
 			<div className="accounts">
 				{accounts.length === 0 ? (
-					<div className="empty-state">
-						<div className="empty-title">Пока нет счетов</div>
-						<div className="empty-subtitle">
-							Нажмите +, чтобы добавить счет
-						</div>
-					</div>
+					<EmptyState
+						title="Пока нет счетов"
+						subtitle="Нажмите +, чтобы добавить счет"
+					/>
 				) : (
 					accounts.map((account) => (
 						<Account
@@ -104,24 +107,7 @@ export const Accounts = styled(AccountsContainer)`
 		flex-direction: column;
 	}
 
-	& .empty-state {
-		margin-top: 32px;
-		padding: 24px 32px;
-		background-color: #fff;
-		border: 1px solid #e5e7eb;
-		border-radius: 8px;
-	}
-
-	& .empty-title {
-		font-size: 14px;
-		font-weight: 500;
-		color: #374151;
-	}
-
-	& .empty-subtitle {
-		margin-top: 4px;
-		font-size: 12px;
-		font-weight: 400;
-		color: #9ca3af;
+	& ${EmptyState} {
+		margin-top: 15px;
 	}
 `;
