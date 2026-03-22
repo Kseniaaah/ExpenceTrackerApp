@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form';
+﻿import { useForm } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, Navigate } from 'react-router-dom';
 import * as yup from 'yup';
@@ -8,8 +8,7 @@ import { FormError, Label, Input, Button, AuthHeading, Description } from '../..
 import { useResetForm } from '../../hooks';
 import styled from 'styled-components';
 import { setUser } from '../../actions';
-import { selectUserRole } from '../../selectors';
-import { ROLE } from '../../constants';
+import { selectIsAuthenticated } from '../../selectors';
 
 const authFormSchema = yup.object().shape({
 	email: yup.string().required('Заполните email').email('Неверный email'),
@@ -36,7 +35,7 @@ const AuthorizationContainer = ({ className }) => {
 		handleSubmit,
 		clearErrors,
 		setError,
-		formState: { errors, isValid },
+		formState: { errors, touchedFields, isSubmitted },
 	} = useForm({
 		defaultValues: {
 			email: '',
@@ -47,9 +46,12 @@ const AuthorizationContainer = ({ className }) => {
 		reValidateMode: 'onChange',
 	});
 
+	const shouldShowFieldError = (fieldName) =>
+		Boolean(errors[fieldName]) && (touchedFields[fieldName] || isSubmitted);
+
 	const dispatch = useDispatch();
 
-	const roleId = useSelector(selectUserRole);
+	const isAuthenticated = useSelector(selectIsAuthenticated);
 
 	useResetForm(reset);
 
@@ -73,7 +75,7 @@ const AuthorizationContainer = ({ className }) => {
 		});
 	};
 
-	if (roleId !== ROLE.GUEST) {
+	if (isAuthenticated) {
 		return <Navigate to="/home" replace />;
 	}
 
@@ -88,25 +90,29 @@ const AuthorizationContainer = ({ className }) => {
 				<Input
 					id="email"
 					type="email"
+					aria-invalid={shouldShowFieldError('email')}
 					{...register('email', {
 						onChange: () => clearErrors('email'),
 					})}
 				/>
-				{errors.email?.message && <FormError>{errors.email.message}</FormError>}
+				{shouldShowFieldError('email') && (
+					<FormError>{errors.email?.message}</FormError>
+				)}
 
 				<Label htmlFor="password">Пароль</Label>
 				<Input
 					type="password"
 					id="password"
+					aria-invalid={shouldShowFieldError('password')}
 					{...register('password', {
 						onChange: () => clearErrors('password'),
 					})}
 				/>
-				{errors.password?.message && (
+				{shouldShowFieldError('password') && (
 					<FormError>{errors.password.message}</FormError>
 				)}
 
-				<Button type="submit" disabled={!isValid}>
+				<Button type="submit">
 					Войти
 				</Button>
 

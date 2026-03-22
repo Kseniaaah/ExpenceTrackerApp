@@ -1,8 +1,7 @@
 ﻿import { Routes, Route, Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { Header, Footer } from './components';
-import { ROLE } from './constants';
-import { selectUserRole } from './selectors';
+import { selectIsAuthenticated } from './selectors';
 import {
 	Authorization,
 	Registration,
@@ -16,6 +15,7 @@ import {
 	Categories,
 	CategoryCreate,
 	CategoryEdit,
+	ProfileSettings,
 } from './pages';
 import styled from 'styled-components';
 
@@ -38,9 +38,9 @@ const Content = styled.div`
 
 export const App = () => {
 	function RequireAuth({ children }) {
-		const roleId = useSelector(selectUserRole);
+		const isAuthenticated = useSelector(selectIsAuthenticated);
 
-		if (roleId === ROLE.GUEST) {
+		if (!isAuthenticated) {
 			return <Navigate to="/" replace />;
 		}
 
@@ -64,7 +64,7 @@ export const App = () => {
 					<Route path="/categories" element={<RequireAuth><Categories /></RequireAuth>} />
 					<Route path="/categories/new" element={<RequireAuth><CategoryCreate /></RequireAuth>} />
 					<Route path="/categories/:id/edit" element={<RequireAuth><CategoryEdit /></RequireAuth>} />
-					<Route path="/settings" element={<RequireAuth><div>Настройки профиля</div></RequireAuth>} />
+					<Route path="/settings" element={<RequireAuth><ProfileSettings /></RequireAuth>} />
 					<Route path="*" element={<div>Ошибка</div>} />
 				</Routes>
 			</Content>

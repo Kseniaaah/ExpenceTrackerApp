@@ -1,4 +1,4 @@
-export const EMPTY_ACCOUNT_VALUES = {
+﻿export const EMPTY_ACCOUNT_VALUES = {
 	name: '',
 	type: '',
 	balance: '',

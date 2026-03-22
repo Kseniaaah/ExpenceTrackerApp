@@ -9,6 +9,12 @@ export const loadHomeCards = async (userId) => {
 		transactionsApi.getByUser(userId),
 	]);
 
+	const analyticsOperations = operations.map((operation) => ({
+		type: operation.type,
+		amount: Number(operation.amount || 0),
+		date: operation.date,
+	}));
+
 	const incomeTotal = operations
 		.filter((operation) => operation.type === 'income')
 		.reduce((sum, operation) => sum + Number(operation.amount || 0), 0);
@@ -35,5 +41,6 @@ export const loadHomeCards = async (userId) => {
 			total: formatMoney(expenseTotal),
 			items: categoriesToCardItems({ categories, operations, type: 'expense' }),
 		},
+		analyticsOperations,
 	};
 };

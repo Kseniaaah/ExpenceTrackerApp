@@ -24,6 +24,8 @@ const AccountFormContainer = ({
 	const {
 		values = EMPTY_ACCOUNT_VALUES,
 		errors = {},
+		touchedFields = {},
+		isSubmitted = false,
 		isValid = true,
 		isSubmitting = false,
 	} = form;
@@ -45,6 +47,8 @@ const AccountFormContainer = ({
 	const nameError = errors.name;
 	const typeError = errors.type;
 	const balanceError = errors.balance;
+	const shouldShowFieldError = (fieldName) =>
+		Boolean(errors[fieldName]) && (touchedFields[fieldName] || isSubmitted);
 
 	return (
 		<div className={className}>
@@ -61,9 +65,9 @@ const AccountFormContainer = ({
 					autoComplete="off"
 					value={name}
 					onChange={({ target }) => onChange('name', target.value)}
-					aria-invalid={Boolean(nameError)}
+					aria-invalid={shouldShowFieldError('name')}
 				/>
-				{nameError && <FormError>{nameError}</FormError>}
+				{shouldShowFieldError('name') && <FormError>{nameError}</FormError>}
 
 				<Label htmlFor="account-type">
 					{DEFAULT_ACCOUNT_FORM_TEXTS.typeLabel}
@@ -74,7 +78,7 @@ const AccountFormContainer = ({
 					className="field-select"
 					value={type ?? ''}
 					onChange={({ target }) => onChange('type', target.value)}
-					aria-invalid={Boolean(typeError)}
+					aria-invalid={shouldShowFieldError('type')}
 				>
 					<option value="">
 						{DEFAULT_ACCOUNT_FORM_TEXTS.typePlaceholder}
@@ -85,7 +89,7 @@ const AccountFormContainer = ({
 						</option>
 					))}
 				</Input>
-				{typeError && <FormError>{typeError}</FormError>}
+				{shouldShowFieldError('type') && <FormError>{typeError}</FormError>}
 
 				{!isEditMode && (
 					<>
@@ -99,9 +103,11 @@ const AccountFormContainer = ({
 							autoComplete="off"
 							value={balance}
 							onChange={({ target }) => onChange('balance', target.value)}
-							aria-invalid={Boolean(balanceError)}
+							aria-invalid={shouldShowFieldError('balance')}
 						/>
-						{balanceError && <FormError>{balanceError}</FormError>}
+						{shouldShowFieldError('balance') && (
+							<FormError>{balanceError}</FormError>
+						)}
 					</>
 				)}
 
@@ -109,6 +115,7 @@ const AccountFormContainer = ({
 					showDelete={showDelete}
 					isSubmitting={isSubmitting}
 					isValid={isValid}
+					disableWhenInvalid={false}
 					onDelete={onDelete}
 					submitLabel={DEFAULT_ACCOUNT_FORM_TEXTS.submitLabel}
 					savingLabel={DEFAULT_ACCOUNT_FORM_TEXTS.savingLabel}

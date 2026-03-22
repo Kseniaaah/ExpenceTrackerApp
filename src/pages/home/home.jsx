@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+﻿import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { SummaryCard, AnalyticsCard } from './components';
 import { fetchHomeCards } from '../../actions';
+import { Loader } from '../../components';
 import {
 	selectUserId,
 	selectIncomeCard,
@@ -28,7 +29,7 @@ const HomeContainer = ({ className }) => {
 		dispatch(fetchHomeCards(userId));
 	}, [dispatch, userId]);
 
-	if (loading) return <div>Загрузка...</div>;
+	if (loading) return <Loader />;
 	if (error) return <div>{error}</div>;
 
 	return (

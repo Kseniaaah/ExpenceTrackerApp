@@ -31,6 +31,10 @@ const CategoryCreateContainer = ({ className }) => {
 				...currentForm,
 				values,
 				errors,
+				touchedFields: {
+					...currentForm.touchedFields,
+					[fieldName]: true,
+				},
 				isValid,
 			};
 		});
@@ -45,6 +49,7 @@ const CategoryCreateContainer = ({ className }) => {
 			setForm((currentForm) => ({
 				...currentForm,
 				errors,
+				isSubmitted: true,
 				isValid: false,
 			}));
 			return;
@@ -54,6 +59,7 @@ const CategoryCreateContainer = ({ className }) => {
 			...currentForm,
 			isSubmitting: true,
 			errors: {},
+			isSubmitted: true,
 			isValid: true,
 		}));
 

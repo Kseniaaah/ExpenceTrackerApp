@@ -1,5 +1,4 @@
-﻿import { ACCOUNT_TYPE_LABELS } from '../../constants';
-import { accountsApi, categoriesApi, transactionsApi } from '../api';
+﻿import { accountsApi, categoriesApi, transactionsApi } from '../api';
 
 export const loadTransactions = async (userId) => {
 	const [accounts, categories, transactions] = await Promise.all([
@@ -9,7 +8,7 @@ export const loadTransactions = async (userId) => {
 	]);
 
 	const accountsById = Object.fromEntries(
-		accounts.map((account) => [account.id, ACCOUNT_TYPE_LABELS[account.type] ?? 'Счет']),
+		accounts.map((account) => [account.id, account.name ?? 'Счет']),
 	);
 	const categoriesById = Object.fromEntries(
 		categories.map((category) => [category.id, category.name]),
@@ -21,7 +20,10 @@ export const loadTransactions = async (userId) => {
 		amount: Number(transaction.amount ?? 0),
 		date: transaction.date,
 		comment: transaction.comment,
+		accountId: transaction.accountId,
+		categoryId: transaction.categoryId,
 		account: accountsById[transaction.accountId],
 		category: categoriesById[transaction.categoryId],
 	}));
 };
+

@@ -9,6 +9,7 @@ const createEmptyCardsData = () => ({
 	income: { ...emptyCard, items: [] },
 	accounts: { ...emptyCard, items: [] },
 	expense: { ...emptyCard, items: [] },
+	analyticsOperations: [],
 });
 
 const initialState = {

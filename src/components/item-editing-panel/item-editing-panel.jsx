@@ -13,11 +13,11 @@ const ItemEditingPanelContainer = ({
 			{showEdit && (
 				<button
 					type="button"
-					className="action-btn"
+					className="action-btn edit-btn"
 					onClick={onEdit}
 					aria-label="Редактировать"
 				>
-					<Icon id="fa-pencil-square-o" size="24px" margin="0" />
+					<Icon id="fa-pencil-square-o" size="24px" />
 				</button>
 			)}
 
@@ -28,7 +28,7 @@ const ItemEditingPanelContainer = ({
 					onClick={onDelete}
 					aria-label="Удалить"
 				>
-					<Icon id="fa-trash-o" size="24px" margin="0 0 3px 0" />
+					<Icon id="fa-trash-o" size="24px" />
 				</button>
 			)}
 		</div>
@@ -51,7 +51,26 @@ export const ItemEditingPanel = styled(ItemEditingPanelContainer)`
 		border-radius: 6px;
 		background-color: transparent;
 		color: #6b7280;
+		line-height: 1;
 		cursor: pointer;
+	}
+
+	& .action-btn > ${Icon} {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
+		margin: 0;
+	}
+
+	& .action-btn > ${Icon} i {
+		display: block;
+		line-height: 1;
+	}
+
+	& .edit-btn > ${Icon} i {
+		transform: translateY(2px);
 	}
 
 	& .action-btn:hover {

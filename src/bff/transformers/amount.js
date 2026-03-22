@@ -1,34 +1,25 @@
 const MAX_FRACTION_LENGTH = 2;
 
-const getOnlyAmountChars = (value) =>
-	String(value ?? '')
-		.replace(/\s+/g, '')
-		.replace(/[^0-9.,]/g, '');
-
 export const normalizeAmountInput = (value) => {
-	const cleaned = getOnlyAmountChars(value);
-	if (!cleaned) return '';
+	const cleaned = String(value ?? '')
+		.replace(/\s+/g, '')
+		.replace(/[^0-9.,]/g, '')
+		.replace(/\./g, ',');
 
-	const withComma = cleaned.replace(/\./g, ',');
-	const [integerPartRaw = '', ...fractionParts] = withComma.split(',');
+	if (!cleaned) {
+		return '';
+	}
+
+	const [integerPartRaw = '', ...fractionParts] = cleaned.split(',');
 	const integerPart = integerPartRaw.replace(/^0+(?=\d)/, '');
 	const fractionPart = fractionParts.join('').slice(0, MAX_FRACTION_LENGTH);
 
-	if (withComma.includes(',')) {
-		return `${integerPart || '0'},${fractionPart}`;
+	if (!cleaned.includes(',')) {
+		return integerPart;
 	}
 
-	return integerPart;
+	return `${integerPart || '0'},${fractionPart}`;
 };
 
-// input ограничен для пользователя только числовыми значениями и запятой.
-// Черезмерные проверки на наличие символов
-export const parseAmountInput = (value) => {
-	const normalized = String(value ?? '')
-		.trim()
-		.replace(/\s+/g, '')
-		.replace(',', '.');
-	const amount = Number(normalized);
-
-	return Number.isFinite(amount) ? amount : NaN;
-};
+export const parseAmountInput = (value) =>
+	Number(String(value ?? '').replace(/\s+/g, '').replace(',', '.'));

@@ -1,10 +1,11 @@
-export const FORM_MODE = {
+﻿export const FORM_MODE = {
 	CREATE: 'create',
 	EDIT: 'edit',
 };
 
 export const EMPTY_TRANSACTION_VALUES = {
 	amount: '',
+	date: '',
 	categoryId: '',
 	accountId: '',
 	comment: '',
@@ -14,6 +15,7 @@ export const DEFAULT_TRANSACTION_FORM_TEXTS = {
 	submitLabel: 'Сохранить',
 	deleteLabel: 'Удалить',
 	amountLabel: 'Сумма',
+	dateLabel: 'Дата операции',
 	categoryLabel: 'Категория',
 	accountLabel: 'Счет',
 	commentLabel: 'Комментарий',

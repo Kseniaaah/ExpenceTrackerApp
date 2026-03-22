@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import {
 	EmptyState,
 	Icon,
+	Loader,
 	PageHeading,
 	PageHeaderAddButton,
 } from '../../components';
@@ -44,7 +45,7 @@ const AccountsContainer = ({ className }) => {
 		}
 	};
 
-	if (loading) return <div>Загрузка...</div>;
+	if (loading) return <Loader />;
 	if (error) return <div>{error}</div>;
 
 	return (
@@ -55,7 +56,7 @@ const AccountsContainer = ({ className }) => {
 				<div className="btns-container">
 					<PageHeaderAddButton onClick={() => navigate('/accounts/new')}>
 						Добавить счет
-						<Icon id="fa-plus-square-o" size="21px" margin="0 0 0 8px" />
+						<Icon id="fa-plus-square-o" size="21px" />
 					</PageHeaderAddButton>
 				</div>
 			</div>

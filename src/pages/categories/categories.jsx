@@ -5,6 +5,7 @@ import { fetchCategories, removeCategoryAsync } from '../../actions';
 import {
 	EmptyState,
 	Icon,
+	Loader,
 	PageHeading,
 	PageHeaderAddButton,
 } from '../../components';
@@ -51,7 +52,7 @@ const CategoriesContainer = ({ className }) => {
 		}
 	};
 
-	if (loading) return <div>Загрузка...</div>;
+	if (loading) return <Loader />;
 	if (error) return <div>{error}</div>;
 
 	return (
@@ -62,7 +63,7 @@ const CategoriesContainer = ({ className }) => {
 				<div className="btns-container">
 					<PageHeaderAddButton onClick={() => navigate('/categories/new')}>
 						Добавить категорию
-						<Icon id="fa-plus-square-o" size="21px" margin="0 0 0 8px" />
+						<Icon id="fa-plus-square-o" size="21px" />
 					</PageHeaderAddButton>
 				</div>
 			</div>

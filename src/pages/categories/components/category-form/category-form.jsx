@@ -24,6 +24,8 @@ const CategoryFormContainer = ({
 	const {
 		values = EMPTY_CATEGORY_VALUES,
 		errors = {},
+		touchedFields = {},
+		isSubmitted = false,
 		isValid = true,
 		isSubmitting = false,
 	} = form;
@@ -44,6 +46,8 @@ const CategoryFormContainer = ({
 
 	const nameError = errors.name;
 	const typeError = errors.type;
+	const shouldShowFieldError = (fieldName) =>
+		Boolean(errors[fieldName]) && (touchedFields[fieldName] || isSubmitted);
 
 	return (
 		<div className={className}>
@@ -60,15 +64,16 @@ const CategoryFormContainer = ({
 					autoComplete="off"
 					value={name}
 					onChange={({ target }) => onChange('name', target.value)}
-					aria-invalid={Boolean(nameError)}
+					aria-invalid={shouldShowFieldError('name')}
 				/>
-				{nameError && <FormError>{nameError}</FormError>}
+				{shouldShowFieldError('name') && <FormError>{nameError}</FormError>}
 
 				<Label>{DEFAULT_CATEGORY_FORM_TEXTS.typeLabel}</Label>
 				<div
 					className="type-toggle"
 					role="radiogroup"
 					aria-label={DEFAULT_CATEGORY_FORM_TEXTS.typeLabel}
+					aria-invalid={shouldShowFieldError('type')}
 				>
 					{CATEGORY_TYPE_OPTIONS.map((option) => {
 						const isSelected = type === option.value;
@@ -88,12 +93,13 @@ const CategoryFormContainer = ({
 						);
 					})}
 				</div>
-				{typeError && <FormError>{typeError}</FormError>}
+				{shouldShowFieldError('type') && <FormError>{typeError}</FormError>}
 
 				<FormActions
 					showDelete={showDelete}
 					isSubmitting={isSubmitting}
 					isValid={isValid}
+					disableWhenInvalid={false}
 					onDelete={onDelete}
 					submitLabel={DEFAULT_CATEGORY_FORM_TEXTS.submitLabel}
 					savingLabel={DEFAULT_CATEGORY_FORM_TEXTS.savingLabel}

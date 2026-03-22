@@ -61,7 +61,7 @@ export const Account = styled(AccountContainer)`
 	}
 
 	& .account-details {
-		margin-left: 22px;
+		margin-left: 16px;
 		width: 278px;
 	}
 

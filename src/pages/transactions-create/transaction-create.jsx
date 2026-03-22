@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
-import { formPageStyles } from '../../components';
+import { formPageStyles, Loader } from '../../components';
 import { loadTransactionEditCreateData, saveTransaction } from '../../bff/operations';
 import { normalizeAmountInput } from '../../bff/transformers';
 import { selectUserId } from '../../selectors';
@@ -56,6 +56,8 @@ const TransactionCreateContainer = ({ className }) => {
 				setForm({
 					values,
 					errors: {},
+					touchedFields: {},
+					isSubmitted: false,
 					isValid,
 					isSubmitting: false,
 				});
@@ -82,6 +84,10 @@ const TransactionCreateContainer = ({ className }) => {
 				...currentForm,
 				values,
 				errors,
+				touchedFields: {
+					...currentForm.touchedFields,
+					[fieldName]: true,
+				},
 				isValid,
 			};
 		});
@@ -96,6 +102,7 @@ const TransactionCreateContainer = ({ className }) => {
 			setForm((currentForm) => ({
 				...currentForm,
 				errors,
+				isSubmitted: true,
 				isValid: false,
 			}));
 			return;
@@ -105,6 +112,7 @@ const TransactionCreateContainer = ({ className }) => {
 			...currentForm,
 			isSubmitting: true,
 			errors: {},
+			isSubmitted: true,
 			isValid: true,
 		}));
 
@@ -137,7 +145,7 @@ const TransactionCreateContainer = ({ className }) => {
 	if (isLoading) {
 		return (
 			<div className={className}>
-				<div className="state-message">Загрузка...</div>
+				<Loader className="state-message" />
 			</div>
 		);
 	}

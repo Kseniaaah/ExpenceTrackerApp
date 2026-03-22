@@ -45,13 +45,15 @@ const TransactionFormContainer = ({
 	const {
 		values = EMPTY_TRANSACTION_VALUES,
 		errors = {},
+		touchedFields = {},
+		isSubmitted = false,
 		isValid = true,
 		isSubmitting = false,
 	} = form;
 
 	const { categories = [], accounts = [] } = options;
 
-	const { amount, categoryId, accountId, comment } = {
+	const { amount, date, categoryId, accountId, comment } = {
 		...EMPTY_TRANSACTION_VALUES,
 		...values,
 	};
@@ -69,8 +71,11 @@ const TransactionFormContainer = ({
 		: DEFAULT_TRANSACTION_FORM_TEXTS.createSubtitle;
 
 	const amountError = errors.amount;
+	const dateError = errors.date;
 	const categoryError = errors.categoryId;
 	const accountError = errors.accountId;
+	const shouldShowFieldError = (fieldName) =>
+		Boolean(errors[fieldName]) && (touchedFields[fieldName] || isSubmitted);
 
 	const emptyStateTitle =
 		!hasCategories && !hasAccounts
@@ -120,9 +125,23 @@ const TransactionFormContainer = ({
 							autoComplete="off"
 							value={amount}
 							onChange={({ target }) => onChange('amount', target.value)}
-							aria-invalid={Boolean(amountError)}
+							aria-invalid={shouldShowFieldError('amount')}
 						/>
-						{amountError && <FormError>{amountError}</FormError>}
+						{shouldShowFieldError('amount') && (
+							<FormError>{amountError}</FormError>
+						)}
+
+						<Label htmlFor="transaction-date">
+							{DEFAULT_TRANSACTION_FORM_TEXTS.dateLabel}
+						</Label>
+						<Input
+							id="transaction-date"
+							type="date"
+							value={date}
+							onChange={({ target }) => onChange('date', target.value)}
+							aria-invalid={shouldShowFieldError('date')}
+						/>
+						{shouldShowFieldError('date') && <FormError>{dateError}</FormError>}
 
 						<Label htmlFor="transaction-category">
 							{DEFAULT_TRANSACTION_FORM_TEXTS.categoryLabel}
@@ -133,7 +152,7 @@ const TransactionFormContainer = ({
 							className="field-select"
 							value={categoryId ?? ''}
 							onChange={({ target }) => onChange('categoryId', target.value)}
-							aria-invalid={Boolean(categoryError)}
+							aria-invalid={shouldShowFieldError('categoryId')}
 						>
 							<option value="">
 								{DEFAULT_TRANSACTION_FORM_TEXTS.categoryPlaceholder}
@@ -145,7 +164,9 @@ const TransactionFormContainer = ({
 								</option>
 							))}
 						</Input>
-						{categoryError && <FormError>{categoryError}</FormError>}
+						{shouldShowFieldError('categoryId') && (
+							<FormError>{categoryError}</FormError>
+						)}
 
 						<Label htmlFor="transaction-account">
 							{DEFAULT_TRANSACTION_FORM_TEXTS.accountLabel}
@@ -156,7 +177,7 @@ const TransactionFormContainer = ({
 							className="field-select"
 							value={accountId ?? ''}
 							onChange={({ target }) => onChange('accountId', target.value)}
-							aria-invalid={Boolean(accountError)}
+							aria-invalid={shouldShowFieldError('accountId')}
 						>
 							<option value="">
 								{DEFAULT_TRANSACTION_FORM_TEXTS.accountPlaceholder}
@@ -168,7 +189,9 @@ const TransactionFormContainer = ({
 								</option>
 							))}
 						</Input>
-						{accountError && <FormError>{accountError}</FormError>}
+						{shouldShowFieldError('accountId') && (
+							<FormError>{accountError}</FormError>
+						)}
 
 						<Label htmlFor="transaction-comment">
 							{DEFAULT_TRANSACTION_FORM_TEXTS.commentLabel}
@@ -187,6 +210,7 @@ const TransactionFormContainer = ({
 							showDelete={showDelete}
 							isSubmitting={isSubmitting}
 							isValid={isValid}
+							disableWhenInvalid={false}
 							onDelete={onDelete}
 							submitLabel={DEFAULT_TRANSACTION_FORM_TEXTS.submitLabel}
 							savingLabel={DEFAULT_TRANSACTION_FORM_TEXTS.savingLabel}

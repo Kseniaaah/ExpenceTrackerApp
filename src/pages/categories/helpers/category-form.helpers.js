@@ -3,6 +3,8 @@ import { EMPTY_CATEGORY_VALUES } from '../../../constants';
 export const getInitialCategoryFormState = () => ({
 	values: { ...EMPTY_CATEGORY_VALUES },
 	errors: {},
+	touchedFields: {},
+	isSubmitted: false,
 	isValid: false,
 	isSubmitting: false,
 });

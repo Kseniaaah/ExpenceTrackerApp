@@ -1,12 +1,6 @@
 import { css } from 'styled-components';
 
-export const formPageStyles = css`
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	width: 100%;
-	padding: 0 32px;
-
+export const stateMessageStyles = css`
 	& .state-message {
 		margin-top: 32px;
 		padding: 24px 32px;
@@ -22,7 +16,9 @@ export const formPageStyles = css`
 		border-color: #fecaca;
 		background-color: #fef2f2;
 	}
+`;
 
+export const submitErrorStyles = css`
 	& .submit-error {
 		width: 100%;
 		max-width: 460px;
@@ -34,6 +30,31 @@ export const formPageStyles = css`
 		color: #b91c1c;
 		font-size: 13px;
 	}
+`;
+
+export const submitFeedbackStyles = css`
+	& .submit-feedback {
+		margin-top: 12px;
+		font-size: 12px;
+	}
+
+	& .submit-feedback.error {
+		color: #b91c1c;
+	}
+
+	& .submit-feedback.success {
+		color: #15803d;
+	}
+`;
+
+export const formPageStyles = css`
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+	padding: 0 32px;
+	${stateMessageStyles}
+	${submitErrorStyles}
 `;
 
 export const getBaseFormStyles = (LabelComponent) => css`

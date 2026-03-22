@@ -1,6 +1,7 @@
 export * from './header/header';
 export * from './icon/icon';
 export * from './footer/footer';
+export * from './loader/loader';
 export * from './input/input';
 export * from './button';
 export * from './headings/auth-heading';

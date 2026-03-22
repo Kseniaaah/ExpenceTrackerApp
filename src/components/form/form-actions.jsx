@@ -6,6 +6,7 @@ const FormActionsContainer = ({
 	showDelete = false,
 	isSubmitting = false,
 	isValid = true,
+	disableWhenInvalid = true,
 	onDelete,
 	submitLabel = 'Сохранить',
 	savingLabel = 'Сохранение...',
@@ -13,7 +14,10 @@ const FormActionsContainer = ({
 }) => {
 	return (
 		<div className={className}>
-			<Button type="submit" disabled={isSubmitting || !isValid}>
+			<Button
+				type="submit"
+				disabled={isSubmitting || (disableWhenInvalid && !isValid)}
+			>
 				{isSubmitting ? savingLabel : submitLabel}
 			</Button>
 

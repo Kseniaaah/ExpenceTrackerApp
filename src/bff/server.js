@@ -1,6 +1,6 @@
-import { getUser } from "./get-user";
-import { addUser } from "./add-user";
-import { sessions } from "./sessions";
+﻿import { getUser } from './get-user';
+import { addUser } from './add-user';
+import { sessions } from './sessions';
 
 export const server = {
 	async logout(session) {
@@ -29,7 +29,6 @@ export const server = {
 				id: user.id,
 				login: user.login,
 				email: user.email,
-				roleId: user.role_id,
 				session: sessions.create(user),
 			},
 		};
@@ -52,7 +51,6 @@ export const server = {
 				id: user.id,
 				login: user.login,
 				email: user.email,
-				roleId: user.role_id,
 				session: sessions.create(user),
 			},
 		};

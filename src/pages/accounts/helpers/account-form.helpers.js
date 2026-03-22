@@ -4,6 +4,8 @@ import { EMPTY_ACCOUNT_VALUES } from '../../../constants';
 export const getInitialAccountFormState = () => ({
 	values: { ...EMPTY_ACCOUNT_VALUES },
 	errors: {},
+	touchedFields: {},
+	isSubmitted: false,
 	isValid: false,
 	isSubmitting: false,
 });

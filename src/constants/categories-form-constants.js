@@ -1,4 +1,4 @@
-export const EMPTY_CATEGORY_VALUES = {
+﻿export const EMPTY_CATEGORY_VALUES = {
 	name: '',
 	type: 'expense',
 };

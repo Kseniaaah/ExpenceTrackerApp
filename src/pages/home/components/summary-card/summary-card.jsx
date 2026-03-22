@@ -8,9 +8,42 @@ import { getEmptyStateText, EmptySummaryCard } from './empty-summary-card';
 import { Icon } from '../../../../components';
 import styled from 'styled-components';
 
-const StyledIcon = styled.div`
+const StyledIcon = styled.button`
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: none;
+	border-radius: 6px;
+	background-color: transparent;
+	color: #6b7280;
+	line-height: 1;
+	cursor: pointer;
+
+	& > ${Icon} {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
+		margin: 0;
+	}
+
+	& > ${Icon} i {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		height: 100%;
+		line-height: 1;
+		transform: translateY(1px);
+	}
+
 	&:hover {
-		cursor: pointer;
+		background: #f3f4f6;
+		color: #374151;
 	}
 `;
 
@@ -40,11 +73,13 @@ const SummaryCardContainer = ({ className, title, total, subtitle, items, varian
 					{title}
 				</Link>
 
-				<StyledIcon>
+				<StyledIcon
+					type="button"
+					onClick={() => navigate(getCreateRoute(variant))}
+				>
 					<Icon
 						id="fa-plus-square-o"
-						margin="0 0 0 10px"
-						onClick={() => navigate(getCreateRoute(variant))}
+						size="24px"
 					/>
 				</StyledIcon>
 			</div>
@@ -74,24 +109,35 @@ export const SummaryCard = styled(SummaryCardContainer)`
 	flex-direction: column;
 	padding: 24px;
 	background: #fff;
-	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+	border: 1px solid #e5e7eb;
 	border-radius: 12px;
 
 	& .card-header {
 		display: flex;
 		justify-content: space-between;
+		align-items: center;
 	}
 
 	& .card-name {
+		display: inline-flex;
+		align-items: center;
 		font-size: 18px;
 		font-weight: 600;
+		line-height: 1;
 		color: #111827;
 		text-decoration: none;
+		transition: color 0.15s ease;
 	}
 
 	& .card-name:hover {
-		text-decoration: underline;
+		color: #4b5563;
+		text-decoration: none;
 		cursor: pointer;
+	}
+
+	& .card-name:focus-visible {
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
 	& .subtitle {
@@ -104,7 +150,7 @@ export const SummaryCard = styled(SummaryCardContainer)`
 	& .summary-list {
 		display: flex;
 		flex-direction: column;
-		gap: 12px;
+		gap: 7px;
 		margin-top: 28px;
 		margin-bottom: 0;
 		padding: 0;

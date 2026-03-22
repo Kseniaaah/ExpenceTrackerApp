@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form';
+﻿import { useForm } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, Navigate } from 'react-router-dom';
 import * as yup from 'yup';
@@ -7,15 +7,14 @@ import { server } from '../../bff';
 import { FormError, Label, Input, Button, AuthHeading, Description } from '../../components';
 import { useResetForm } from '../../hooks';
 import { setUser } from '../../actions';
-import { selectUserRole } from '../../selectors';
-import { ROLE } from '../../constants';
+import { selectIsAuthenticated } from '../../selectors';
 import styled from 'styled-components';
 
 const regFormSchema = yup.object().shape({
 	login: yup
 		.string()
 		.required('Заполните логин')
-		.matches(/^\w+$/, 'Неверно заполнен логин, допускаются только буквы и цифры')
+		.matches(/^[\w]+$/, 'Неверно заполнен логин, допускаются только буквы и цифры')
 		.min(3, 'Неверно заполнен логин, минимум 3 символа')
 		.max(15, 'Неверно заполнен логин, максимум 15 символов'),
 	email: yup.string().required('Заполните email').email('Неверный email'),
@@ -46,7 +45,7 @@ const RegistrationContainer = ({ className }) => {
 		handleSubmit,
 		clearErrors,
 		setError,
-		formState: { errors, isValid },
+		formState: { errors, touchedFields, isSubmitted },
 	} = useForm({
 		defaultValues: {
 			login: '',
@@ -59,9 +58,12 @@ const RegistrationContainer = ({ className }) => {
 		reValidateMode: 'onChange',
 	});
 
+	const shouldShowFieldError = (fieldName) =>
+		Boolean(errors[fieldName]) && (touchedFields[fieldName] || isSubmitted);
+
 	const dispatch = useDispatch();
 
-	const roleId = useSelector(selectUserRole);
+	const isAuthenticated = useSelector(selectIsAuthenticated);
 
 	useResetForm(reset);
 
@@ -81,7 +83,7 @@ const RegistrationContainer = ({ className }) => {
 		});
 	};
 
-	if (roleId !== ROLE.GUEST) {
+	if (isAuthenticated) {
 		return <Navigate to="/home" replace />;
 	}
 
@@ -96,31 +98,38 @@ const RegistrationContainer = ({ className }) => {
 				<Input
 					id="login"
 					type="text"
+					aria-invalid={shouldShowFieldError('login')}
 					{...register('login', {
 						onChange: () => clearErrors('login'),
 					})}
 				/>
-				{errors.login?.message && <FormError>{errors.login.message}</FormError>}
+				{shouldShowFieldError('login') && (
+					<FormError>{errors.login?.message}</FormError>
+				)}
 
 				<Label htmlFor="email">Email</Label>
 				<Input
 					id="email"
 					type="email"
+					aria-invalid={shouldShowFieldError('email')}
 					{...register('email', {
 						onChange: () => clearErrors('email'),
 					})}
 				/>
-				{errors.email?.message && <FormError>{errors.email.message}</FormError>}
+				{shouldShowFieldError('email') && (
+					<FormError>{errors.email?.message}</FormError>
+				)}
 
 				<Label htmlFor="password">Пароль</Label>
 				<Input
 					id="password"
 					type="password"
+					aria-invalid={shouldShowFieldError('password')}
 					{...register('password', {
 						onChange: () => clearErrors('password'),
 					})}
 				/>
-				{errors.password?.message && (
+				{shouldShowFieldError('password') && (
 					<FormError>{errors.password.message}</FormError>
 				)}
 
@@ -128,15 +137,16 @@ const RegistrationContainer = ({ className }) => {
 				<Input
 					id="passcheck"
 					type="password"
+					aria-invalid={shouldShowFieldError('passcheck')}
 					{...register('passcheck', {
 						onChange: () => clearErrors('passcheck'),
 					})}
 				/>
-				{errors.passcheck?.message && (
+				{shouldShowFieldError('passcheck') && (
 					<FormError>{errors.passcheck.message}</FormError>
 				)}
 
-				<Button type="submit" disabled={!isValid}>
+				<Button type="submit">
 					Зарегистрироваться
 				</Button>
 

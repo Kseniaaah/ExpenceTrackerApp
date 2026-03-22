@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
-import { formPageStyles } from '../../components';
+import { formPageStyles, Loader } from '../../components';
 import {
 	deleteCategory,
 	loadCategoryEditCreateData,
@@ -53,6 +53,8 @@ const CategoryEditContainer = ({ className }) => {
 				setForm({
 					values,
 					errors: {},
+					touchedFields: {},
+					isSubmitted: false,
 					isValid,
 					isSubmitting: false,
 				});
@@ -77,6 +79,10 @@ const CategoryEditContainer = ({ className }) => {
 				...currentForm,
 				values,
 				errors,
+				touchedFields: {
+					...currentForm.touchedFields,
+					[fieldName]: true,
+				},
 				isValid,
 			};
 		});
@@ -94,6 +100,7 @@ const CategoryEditContainer = ({ className }) => {
 			setForm((currentForm) => ({
 				...currentForm,
 				errors,
+				isSubmitted: true,
 				isValid: false,
 			}));
 			return;
@@ -103,6 +110,7 @@ const CategoryEditContainer = ({ className }) => {
 			...currentForm,
 			isSubmitting: true,
 			errors: {},
+			isSubmitted: true,
 			isValid: true,
 		}));
 
@@ -166,7 +174,7 @@ const CategoryEditContainer = ({ className }) => {
 	if (isLoading) {
 		return (
 			<div className={className}>
-				<div className="state-message">Загрузка...</div>
+				<Loader className="state-message" />
 			</div>
 		);
 	}

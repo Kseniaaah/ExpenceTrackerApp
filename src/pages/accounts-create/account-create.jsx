@@ -34,6 +34,10 @@ const AccountCreateContainer = ({ className }) => {
 				...currentForm,
 				values,
 				errors,
+				touchedFields: {
+					...currentForm.touchedFields,
+					[fieldName]: true,
+				},
 				isValid,
 			};
 		});
@@ -48,6 +52,7 @@ const AccountCreateContainer = ({ className }) => {
 			setForm((currentForm) => ({
 				...currentForm,
 				errors,
+				isSubmitted: true,
 				isValid: false,
 			}));
 			return;
@@ -57,6 +62,7 @@ const AccountCreateContainer = ({ className }) => {
 			...currentForm,
 			isSubmitting: true,
 			errors: {},
+			isSubmitted: true,
 			isValid: true,
 		}));
 

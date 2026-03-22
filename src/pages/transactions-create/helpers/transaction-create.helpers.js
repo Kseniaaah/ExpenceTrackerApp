@@ -14,6 +14,6 @@ export const buildCreateTransactionPayload = ({ values, categories, userId }) =>
 		amount: parseAmountInput(values.amount),
 		comment: (values.comment || '').trim(),
 		type: selectedCategory?.type || 'expense',
-		date: new Date().toISOString().slice(0, 10),
+		date: values.date,
 	};
 };

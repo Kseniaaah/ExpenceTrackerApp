@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
-import { formPageStyles } from '../../components';
+import { formPageStyles, Loader } from '../../components';
 import {
 	deleteAccount,
 	loadAccountEditCreateData,
@@ -53,6 +53,8 @@ const AccountEditContainer = ({ className }) => {
 				setForm({
 					values,
 					errors: {},
+					touchedFields: {},
+					isSubmitted: false,
 					isValid,
 					isSubmitting: false,
 				});
@@ -79,6 +81,10 @@ const AccountEditContainer = ({ className }) => {
 				...currentForm,
 				values,
 				errors,
+				touchedFields: {
+					...currentForm.touchedFields,
+					[fieldName]: true,
+				},
 				isValid,
 			};
 		});
@@ -98,6 +104,7 @@ const AccountEditContainer = ({ className }) => {
 			setForm((currentForm) => ({
 				...currentForm,
 				errors,
+				isSubmitted: true,
 				isValid: false,
 			}));
 			return;
@@ -107,6 +114,7 @@ const AccountEditContainer = ({ className }) => {
 			...currentForm,
 			isSubmitting: true,
 			errors: {},
+			isSubmitted: true,
 			isValid: true,
 		}));
 
@@ -170,7 +178,7 @@ const AccountEditContainer = ({ className }) => {
 	if (isLoading) {
 		return (
 			<div className={className}>
-				<div className="state-message">Загрузка...</div>
+				<Loader className="state-message" />
 			</div>
 		);
 	}

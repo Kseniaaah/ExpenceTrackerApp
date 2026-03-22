@@ -4,18 +4,7 @@
       "id": 1,
       "login": "ksusha",
       "email": "ksenia@mail.ru",
-      "password": "ksenia123",
-      "role_id": 0
-    }
-  ],
-  "roles": [
-    {
-      "id": 0,
-      "name": "Гость"
-    },
-    {
-      "id": 1,
-      "name": "Пользователь"
+      "password": "ksenia123"
     }
   ],
   "accounts": [
@@ -109,22 +98,82 @@
     {
       "userId": 1,
       "accountId": 1,
-      "categoryId": 1,
-      "amount": 1500,
-      "comment": "Купил покушоть",
-      "type": "expense",
-      "date": "2026-03-02",
-      "id": "6958d6d8-a494-4f7d-8e6d-7451988fcccb"
-    },
-    {
-      "userId": 1,
-      "accountId": 1,
       "categoryId": 2,
       "amount": 14500,
       "comment": "",
       "type": "income",
       "date": "2026-03-09",
       "id": "5ef78cc4-7c22-486c-b86b-a9de1c9f9a85"
+    },
+    {
+      "userId": 1,
+      "accountId": 1,
+      "categoryId": 6,
+      "amount": 2500,
+      "comment": "",
+      "type": "income",
+      "date": "2026-03-10",
+      "id": "f3c787a0-8d1c-4864-9822-b8c7fdb8af0a"
+    },
+    {
+      "userId": 1,
+      "accountId": 3,
+      "categoryId": 7,
+      "amount": 80000,
+      "comment": "",
+      "type": "income",
+      "date": "2026-03-10",
+      "id": "edcbb209-3686-48fa-90ac-bce66f1a5ac3"
+    },
+    {
+      "userId": 1,
+      "accountId": 2,
+      "categoryId": 1,
+      "amount": 6000,
+      "comment": "",
+      "type": "expense",
+      "date": "2026-03-10",
+      "id": "9a26ad9f-bce8-4079-b5be-4ef4ccf97b4e"
+    },
+    {
+      "userId": 1,
+      "accountId": 1,
+      "categoryId": 4,
+      "amount": 1500,
+      "comment": "",
+      "type": "expense",
+      "date": "2026-03-10",
+      "id": "77066d11-c326-44a8-b3c0-9ae0492fcfd4"
+    },
+    {
+      "userId": 1,
+      "accountId": 1,
+      "categoryId": 1,
+      "amount": 5000,
+      "comment": "",
+      "type": "expense",
+      "date": "2026-03-17",
+      "id": "f25b969d-7bad-4202-a93c-bd039ecfc3ca"
+    },
+    {
+      "userId": 1,
+      "accountId": 1,
+      "categoryId": 2,
+      "amount": 5,
+      "comment": "",
+      "type": "income",
+      "date": "2026-03-17",
+      "id": "f5417b5d-88b9-4cbc-a582-313654190410"
+    },
+    {
+      "userId": 1,
+      "accountId": 2,
+      "categoryId": 1,
+      "amount": 15000,
+      "comment": "",
+      "type": "expense",
+      "date": "2026-03-20",
+      "id": "987c7a86-b882-441c-9668-a4c999ca10b0"
     }
   ]
 }

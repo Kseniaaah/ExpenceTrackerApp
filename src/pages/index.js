@@ -10,3 +10,4 @@ export * from './accounts-edit/account-edit';
 export * from './categories/categories';
 export * from './categories-create/category-create';
 export * from './categories-edit/category-edit';
+export * from './profile-settings/profile-settings';

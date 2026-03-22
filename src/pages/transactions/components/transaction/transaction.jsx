@@ -104,10 +104,14 @@ export const Transaction = styled(TransactionContainer)`
 	}
 
 	& .amount {
-		flex: 0 0 auto;
+		flex: 0 0 140px;
 		margin: 0;
 		font-size: 16px;
 		font-weight: 600;
+		text-align: left;
+		font-variant-numeric: tabular-nums;
+		overflow: hidden;
+		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
 

@@ -1,6 +1,5 @@
 import { createStore, combineReducers, applyMiddleware, compose } from 'redux';
 import { thunk } from 'redux-thunk';
-import { ROLE } from './constants';
 import {
 	appReducer,
 	userReducer,
@@ -28,12 +27,12 @@ const loadPersistedUser = () => {
 
 		const parsedUser = JSON.parse(rawUser);
 		if (!parsedUser || typeof parsedUser !== 'object') return null;
-		if (!parsedUser.id || parsedUser.roleId === ROLE.GUEST) return null;
+		if (!parsedUser.id) return null;
 
 		return {
 			id: parsedUser.id,
 			login: parsedUser.login ?? null,
-			roleId: parsedUser.roleId,
+			email: parsedUser.email ?? null,
 			session: parsedUser.session ?? null,
 		};
 	} catch {
@@ -56,7 +55,7 @@ store.subscribe(() => {
 	try {
 		const { user } = store.getState();
 
-		if (!user?.id || user.roleId === ROLE.GUEST) {
+		if (!user?.id) {
 			localStorage.removeItem(USER_STORAGE_KEY);
 			return;
 		}
@@ -66,7 +65,7 @@ store.subscribe(() => {
 			JSON.stringify({
 				id: user.id,
 				login: user.login,
-				roleId: user.roleId,
+				email: user.email,
 				session: user.session,
 			}),
 		);

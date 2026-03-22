@@ -11,7 +11,5 @@ export const addUser = ( login, email, password) =>
 				email,
 				password,
 				registed_at: generateDate(),
-				role_id: 1,
 			}),
 		}).then((createdUser) => createdUser.json());
-
