@@ -240,19 +240,6 @@ const ProfileSettingsContainer = ({ className }) => {
 			isValid: true,
 		}));
 
-		if (passwordForm.values.currentPassword !== currentUser.password) {
-			setPasswordForm((currentForm) => ({
-				...currentForm,
-				isSubmitting: false,
-				errors: {
-					...currentForm.errors,
-					currentPassword: 'Неверный текущий пароль',
-				},
-				isValid: false,
-			}));
-			return;
-		}
-
 		try {
 			const passwordPayload = buildPasswordSettingsPayload(passwordForm.values);
 			const updatedUser = await updateUserRequest(currentUser.id, passwordPayload);
@@ -263,7 +250,36 @@ const ProfileSettingsContainer = ({ className }) => {
 				DEFAULT_PROFILE_SETTINGS_TEXTS.passwordSuccessMessage,
 			);
 		} catch (error) {
-			setPasswordSubmitError(error.message || 'Не удалось изменить пароль');
+			const errorMessage = error.message || 'Не удалось изменить пароль';
+			const normalizedErrorMessage = String(errorMessage).toLowerCase();
+
+			if (normalizedErrorMessage === 'wrong current password') {
+				setPasswordForm((currentForm) => ({
+					...currentForm,
+					isSubmitting: false,
+					errors: {
+						...currentForm.errors,
+						currentPassword: 'Неверный текущий пароль',
+					},
+					isValid: false,
+				}));
+				return;
+			}
+
+			if (normalizedErrorMessage === 'current password is required') {
+				setPasswordForm((currentForm) => ({
+					...currentForm,
+					isSubmitting: false,
+					errors: {
+						...currentForm.errors,
+						currentPassword: 'Введите текущий пароль',
+					},
+					isValid: false,
+				}));
+				return;
+			}
+
+			setPasswordSubmitError(errorMessage);
 			setPasswordForm((currentForm) => ({
 				...currentForm,
 				isSubmitting: false,

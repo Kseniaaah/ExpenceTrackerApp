@@ -99,5 +99,6 @@ export const buildProfileSettingsPayload = (values) => ({
 });
 
 export const buildPasswordSettingsPayload = (values) => ({
+	currentPassword: values.currentPassword,
 	password: values.newPassword,
 });
